@@ -786,8 +786,9 @@
           <div class="scan-card" aria-label="What I do">
             <div class="scan-head"><h3>What I do</h3></div>
             <div class="scan-grid">
-              <div><strong>Factory end-of-line testing</strong><p>I write end-of-line tests in Python and pytest for finished units: the Pack Manager and the combiner box. The Pack Manager sits at the core of Redwood's battery storage system, connecting EV battery packs so they can store power together. My tests run over CAN bus and CAN FD. I keep coverage full, CT stable, and every test safe to run, with a clear pass or fail on every unit. Field issues feed back into new tests, worked through with the firmware team.</p></div>
-              <div><strong>Firmware validation on HIL</strong><p>Firmware tests in Python and pytest on Typhoon HIL rigs, over CAN bus and CAN FD. I am building the fault handling, state machine, and mission profile work, and I work with the firmware team to turn issues found in the field into new tests.</p></div>
+              <div><strong>Firmware validation on HIL</strong><p>Firmware tests in Python and pytest on Typhoon HIL rigs, over CAN bus and CAN FD. I wrote 29 automated test cases in the nightly regression, covering 9 firmware fault protections and the system state machine.</p></div>
+              <div><strong>Factory end-of-line testing</strong><p>I write end-of-line tests in Python and pytest for finished units: the Pack Manager and the combiner box. The Pack Manager sits at the core of Redwood's battery storage system, connecting EV battery packs so they can store power together. My tests run over CAN bus and CAN FD. Sensor calibration runs 28 percent faster, measured on hardware. Moving flashing to its own station saves about 2 minutes of stand time per unit, and the combiner box runs about 20 percent faster. Field issues feed back into new tests, worked through with the firmware team.</p></div>
+              <div><strong>Plant software</strong><p>Before test, I built PLC code, operator screens, and CI for factory lines. I still bring that floor experience to every station I build.</p></div>
             </div>
           </div>
           <div class="proof-lead">
@@ -797,6 +798,8 @@
             <div class="proof-row"><dt>4% to 0.4%</dt><dd>Defects on the TPAK lines at Tesla, down to one tenth of where they started.</dd></div>
             <div class="proof-row"><dt>99% availability</dt><dd>The inverter lines held this while output doubled and first-pass yield rose 3%, with no added headcount.</dd></div>
             <div class="proof-row"><dt>Company-wide</dt><dd>At Redwood I compared 4 major vendors. We picked one, and it was adopted company-wide in Dec 2025.</dd></div>
+            <div class="proof-row"><dt>28% faster</dt><dd>Sensor calibration on the end-of-line tester at Redwood, measured on hardware, with no change to pass or fail limits.</dd></div>
+            <div class="proof-row"><dt>29 HIL cases</dt><dd>Automated cases in the nightly Typhoon HIL regression, covering 9 firmware fault protections and the system state machine.</dd></div>
           </dl>
         </section>
 
@@ -815,7 +818,23 @@
               <div class="proj-body">
                 <div class="meta"><span>Redwood Materials</span><span class="sep">/</span><span>Current role</span></div>
                 <h3>Firmware tests on hardware</h3>
-                <p class="metric"><strong>What I built:</strong> HIL tests in Python and pytest on Typhoon HIL rigs, over CAN bus and CAN FD, check every change. I am building the fault handling, state machine, and mission profile work, checking what the system does when something goes wrong and how it moves between its states. End-of-line tests run on the Pack Manager and on the combiner box. I make sure EOL testing has full coverage, CT stays stable, and the tests are safe to run. I work with the firmware team, find field issues, and feed them back into testing. Bugs get caught in the lab.</p>
+                <p class="metric"><strong>What I built:</strong> HIL tests in Python and pytest on Typhoon HIL rigs, over CAN bus and CAN FD, check every change. I built the fault handling, state machine, and mission profile work, checking what the system does when something goes wrong and how it moves between its states. End-of-line tests run on the Pack Manager and on the combiner box. I make sure the tests are safe to run, with a clear pass or fail on every unit. I work with the firmware team, find field issues, and feed them back into testing. Bugs get caught in the lab.</p>
+                <div class="proj-points">
+                  <span class="points-label">End-of-line, measured</span>
+                  <ul>
+                    <li>Took ownership of end-of-line test and had it off the leadership escalation list in 6 weeks.</li>
+                    <li>Closed 8 ways the tester could pass a unit without test evidence. 3 had already happened on production units.</li>
+                    <li>Sensor calibration 28 percent faster, measured on hardware, with no change to pass or fail limits.</li>
+                    <li>Moved firmware flashing to a separate station before final test, saving about 2 minutes of test stand time per unit.</li>
+                    <li>Combiner box: took over a second tester and stopped bad measurements reaching MES in 2 weeks. About 20 percent off each run, plus about 23 seconds per unit. Precharge sampler about 8 times faster.</li>
+                  </ul>
+                </div>
+                <div class="proj-points">
+                  <span class="points-label">HIL, nightly regression</span>
+                  <ul>
+                    <li>29 automated test cases on Typhoon HIL, covering 9 firmware fault protections and the system state machine.</li>
+                  </ul>
+                </div>
                 <div class="plain-thing overview-glossary">
                   <span class="plain-label">Simple overview</span>
                   <dl>
@@ -857,13 +876,16 @@
                     <li>One reusable TwinCAT 3 motion library that runs every axis.</li>
                     <li>A data path from device to cloud: Beckhoff TF6760 HTTP POST direct from the controller, no middleware.</li>
                     <li>A second sorting lane, with an Ignition Perspective HMI across both lanes.</li>
+                    <li>The company's first version-controlled Beckhoff PLC codebase: Git, unit tests in CI, scripted deployment, and a static analysis gate.</li>
+                    <li>Automated sync so the two lanes cannot drift, with HMI configuration under version control.</li>
                   </ul>
                 </div>
                 <div class="proj-points">
                   <span class="points-label">What I did</span>
                   <ul>
                     <li>Owned controls from an empty site to a running line.</li>
-                    <li>First CI/CD pipeline for the PLC codebase: GitHub Actions, self-hosted Windows runners, automated static analysis.</li>
+                    <li>Scoped the second lane as 45 tickets in one day, each mapped to its first-lane equivalent.</li>
+                    <li>Delivered the second lane in a month while supporting the first lane in production. Both lanes were running by May.</li>
                   </ul>
                 </div>
                 <div class="plain-thing overview-inline">
@@ -900,7 +922,7 @@
                   <figcaption>Watch the demo here, 53 seconds, no account needed.</figcaption>
                   <details class="transcript">
                     <summary>Video transcript</summary>
-                    <p>This is PaddlePost. One app for pickleball. Find courts, join games, and track your matches, all in one place. Need a game? Open Play and find courts near you. Search any city, see the courts, and check in when you arrive. Tap a court to see the details. Photos, reviews, and who is checked in. Here is a game for Saturday morning. Joanna is the host. One player is in, and eleven spots are still open. Open play runs on court assignments. Joanna is on Court 1. Courts 2 and 3 are still empty. After you play, log the match. Joanna won 11 to 5 in doubles. Then 11 to 9 in doubles. Two wins, no losses. Her badges are First Serve, First W, and Storyteller. Her rating is now 3.45. Her streak is two wins. Everything lands in the feed. Every match lands in the feed, with the score and the court. Trending shows the most liked posts of the week. That is the feed, the stats, and the profile, all from one account. PaddlePost is free while we are in beta. Come find your game.</p>
+                    <p>This is PaddlePost. One app for pickleball. Find courts, join games, and track your matches, all in one place. Need a game? Open Play and find courts near you. Search any city, see the courts, and check in when you arrive. Tap a court to see the details. Photos, reviews, and who is checked in. Here is a game for Saturday morning. Joanna is the host. One player is in, and eleven spots are still open. Open play runs on court assignments. Joanna is on Court 1. Courts 2 and 3 are still empty. After you play, log the match. Joanna won 11 to 5 in doubles. Then 11 to 9 in doubles. Two wins, no losses. Her badges are First Serve, First W, and Storyteller. Her rating is now 3.45. Her streak is two wins. Everything lands in the feed. Every match lands in the feed, with the score and the court. Trending shows the most liked posts of the week. That is the feed, the stats, and the profile, all from one account. PaddlePost is live as a beta. Come find your game.</p>
                   </details>
                 </figure>
                 <div class="plain-thing overview-inline">
@@ -987,14 +1009,14 @@
             </div>
             <div class="approach">
               <div>
-                <h3>Every wait has a timeout</h3>
-                <p>A test never hangs on hardware that stops answering.</p>
+                <h3>A skipped test is not a pass</h3>
+                <p>A run with nothing tested reports Error.</p>
               </div>
             </div>
             <div class="approach">
               <div>
-                <h3>Test the real path</h3>
-                <p>I trigger a fault with the input that causes it, never by lowering the trip threshold.</p>
+                <h3>Field failures become tests</h3>
+                <p>When a unit fails in the field, I add the test that would have caught it.</p>
               </div>
             </div>
             <div class="approach">
@@ -1011,7 +1033,7 @@
             <h2 id="about-h">About</h2>
           </div>
           <div class="about-text">
-            <p>At Redwood Materials I write test software for battery storage hardware in two areas: end-of-line tests on the factory floor, and firmware validation on a hardware-in-the-loop (HIL) bench. I write the Python tests that decide if firmware ships, and I build the end-of-line tests for finished battery systems.</p>
+            <p>At Redwood Materials I write test software for battery storage hardware in two areas: end-of-line tests on the factory floor, and firmware validation on a hardware-in-the-loop (HIL) bench. I write Python tests for battery storage firmware, and I build the end-of-line tests for finished battery systems.</p>
             <p>Before software: eight years in controls at Tesla and Redwood. Now an MS in Computer Science at Georgia Tech. Code you can open: <a href="https://paddlepost.vercel.app" target="_blank" rel="noopener">PaddlePost</a> and my <a href="https://github.com/Spee1198" target="_blank" rel="noopener">GitHub</a>.</p>
           </div>
         </section>
@@ -1022,31 +1044,38 @@
           </div>
           <div class="skills-grid">
             <div class="skill-group">
-              <h3><span class="tick" aria-hidden="true"></span>Current role</h3>
+              <h3><span class="tick" aria-hidden="true"></span>Languages</h3>
               <ul>
-                <li><strong>Python and pytest</strong></li>
-                <li>Hardware-in-the-loop testing on Typhoon HIL</li>
-                <li>End-of-line tests on the Pack Manager and the combiner box</li>
-                <li>Fault handling, state machine, and mission profile work</li>
-                <li>Firmware validation</li>
-                <li class="plain">CAN bus and CAN FD, the networks my tests run over, and Modbus</li>
-                <li>Git</li>
+                <li><strong>Python</strong></li>
+                <li>SQL</li>
+                <li>Bash</li>
               </ul>
             </div>
             <div class="skill-group">
-              <h3><span class="tick" aria-hidden="true"></span>Full stack</h3>
+              <h3><span class="tick" aria-hidden="true"></span>Test tools</h3>
               <ul>
-                <li><strong>Python</strong> (primary)</li>
-                <li>JavaScript / TypeScript</li>
-                <li>SQL</li>
-                <li>PowerShell, Bash, IEC 61131-3 Structured Text</li>
-                <li>Next.js 14 / React, Postgres / Supabase, Row Level Security</li>
-                <li>GitHub Actions, Git and GitHub, Vercel</li>
-                <li>Power electronics, servo and motion control, 2D and 3D vision</li>
+                <li><strong>pytest</strong></li>
+                <li>Typhoon HIL</li>
               </ul>
-              <div class="skill-chips" aria-label="Earlier work tools and protocols">
-                <span>CAN bus</span><span>CAN FD</span><span>EtherCAT</span><span>Modbus</span><span>Profinet</span><span>EtherNet/IP</span><span>OPC UA</span><span>MQTT</span><span>Beckhoff TwinCAT</span><span>Siemens TIA Portal</span><span>Ignition</span>
-              </div>
+            </div>
+            <div class="skill-group">
+              <h3><span class="tick" aria-hidden="true"></span>Tools and CI</h3>
+              <ul>
+                <li><strong>Git</strong></li>
+                <li>GitHub Actions</li>
+                <li>Docker</li>
+                <li>PyQt</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3><span class="tick" aria-hidden="true"></span>Controls</h3>
+              <ul>
+                <li><strong>Beckhoff TwinCAT 3</strong></li>
+                <li>Siemens TIA Portal</li>
+                <li>Structured Text</li>
+                <li>2D and 3D vision systems</li>
+                <li>Ignition Perspective</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -1063,13 +1092,14 @@
                 <h3>Senior Software Validation Engineer · <span class="co">Redwood Materials</span></h3>
                 <p class="brief">Factory end-of-line testing</p>
                 <ul>
-                  <li>End-of-line tests on the Pack Manager and the combiner box.</li>
-                  <li>Full coverage on EOL testing. CT kept stable, and testing kept safe.</li>
+                  <li>End-of-line tests on the Pack Manager and the combiner box. Off the leadership escalation list within 6 weeks of taking ownership.</li>
+                  <li>Closed 8 ways the tester could pass a unit without test evidence. 3 had already happened on production units.</li>
+                  <li>Sensor calibration 28 percent faster, measured on hardware. Flashing moved to its own station, saving about 2 minutes of stand time per unit.</li>
+                  <li>Combiner box: took over a second tester and stopped bad measurements reaching MES within 2 weeks. About 20 percent off each run, plus about 23 seconds per unit. Precharge sampler about 8 times faster.</li>
                 </ul>
                 <p class="brief">Firmware validation on HIL</p>
                 <ul>
-                  <li>HIL tests in Python and pytest on Typhoon HIL rigs, over CAN bus and CAN FD, Battery Energy Storage team.</li>
-                  <li>Building the fault handling, state machine, and mission profile work on the HIL rigs.</li>
+                  <li>29 automated test cases in the nightly HIL regression on Typhoon HIL, covering 9 firmware fault protections and the system state machine.</li>
                   <li>I work with the firmware team. Field issues become new tests.</li>
                 </ul>
               </div>
@@ -1080,7 +1110,8 @@
                 <h3>Senior Controls Engineer · <span class="co">Redwood Materials</span></h3>
                 <ul>
                   <li>Controls Lead on the battery sorting line, built from nothing. 10+ axis EtherCAT, vision, laser, and weight checks.</li>
-                  <li>First CI/CD pipeline for the PLC codebase.</li>
+                  <li>First version-controlled Beckhoff PLC codebase, with unit tests in CI and a static analysis gate.</li>
+                  <li>Second lane delivered in a month while supporting the first lane. Both lanes running by May.</li>
                   <li>Platform study, 4 major vendors. We picked one, adopted company-wide, Dec 2025.</li>
                 </ul>
                 <div class="plain-thing overview-inline">
@@ -1180,7 +1211,11 @@
             <li>Python and pytest tests that run firmware on Typhoon HIL rigs, over CAN bus and CAN FD.</li>
             <li>EOL and HIL testing on the Pack Manager.</li>
             <li>EOL and HIL testing on the combiner box.</li>
-            <li>Full coverage on EOL testing, CT kept stable, and tests that are safe to run.</li>
+            <li>Tests that are safe to run, with a clear pass or fail on every unit.</li>
+            <li>Off the leadership escalation list within 6 weeks. Closed 8 ways the tester could pass a unit without test evidence, 3 of which had already happened on production units.</li>
+            <li>Sensor calibration 28 percent faster, measured on hardware. Flashing moved to its own station, saving about 2 minutes of stand time per unit.</li>
+            <li>Combiner box: stopped bad measurements reaching MES within 2 weeks of taking over the second tester. About 20 percent off each run, plus about 23 seconds per unit. Precharge sampler about 8 times faster.</li>
+            <li>29 automated HIL test cases in the nightly regression, covering 9 firmware fault protections and the system state machine.</li>
             <li>Fault handling tests: the system reacts the right way when something goes wrong.</li>
             <li>State machine checks: the system moves between its states, like off, running, or fault, only the way it should.</li>
             <li>Mission profile work, being set up on the rigs too.</li>
@@ -1219,17 +1254,20 @@
             <li>One reusable TwinCAT 3 motion library runs every axis.</li>
             <li>Data path from device to cloud: Beckhoff TF6760 HTTP POST direct from the controller. No middleware.</li>
             <li>A second sorting lane, with an Ignition Perspective HMI across both lanes.</li>
+                    <li>The company's first version-controlled Beckhoff PLC codebase: Git, unit tests in CI, scripted deployment, and a static analysis gate.</li>
+                    <li>Automated sync so the two lanes cannot drift, with HMI configuration under version control.</li>
           </ul>
         </div>
         <div class="case-sec">
           <h4>What I did</h4>
           <ul>
             <li>Owned controls from an empty site to a running line.</li>
-            <li>First CI/CD pipeline for the PLC codebase: GitHub Actions, self-hosted Windows runners, automated static analysis.</li>
+            <li>Scoped the second lane as 45 tickets in one day, each mapped to its first-lane equivalent.</li>
+                    <li>Delivered the second lane in a month while supporting the first lane in production. Both lanes were running by May.</li>
           </ul>
         </div>
         <div class="case-outcome">
-          <p><strong>Result:</strong> a working line that grew to a second lane. Code checked on every change.</p>
+          <p><strong>Result:</strong> both lanes running by May. The second lane shipped in a month, scoped as 45 tickets in one day, on the company's first version-controlled PLC codebase.</p>
         </div>
       </div>
     </dialog>
@@ -1256,7 +1294,7 @@
           <p>When a user finds a bug, I fix it and add a check for that kind of bug: messages, sign-out, game invites, links in notices, and more.</p>
         </div>
         <div class="case-outcome">
-          <p><strong>Result:</strong> a live, free beta that a club can use.</p>
+          <p><strong>Result:</strong> a live beta that a club can use.</p>
         </div>
         <div class="case-sec">
           <a class="card-link" href="https://paddlepost.vercel.app" target="_blank" rel="noopener">
